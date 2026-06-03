@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -27,12 +28,16 @@ func main() {
 		os.Exit(1)
 	}
 
-	compareLines(lines1, lines2)
+	map1 := parseLines(lines1)
+
+	map2 := parseLines(lines2)
 
 	fmt.Println("File 1 lines:", len(lines1))
 	fmt.Println("File 2 lines:", len(lines2))
 
 	fmt.Println("Comparing files:", file1, "and", file2)
+
+	compareMaps(map1, map2)
 }
 
 func readLines(filename string) ([]string, error) {
@@ -51,16 +56,38 @@ func readLines(filename string) ([]string, error) {
 	return lines, scanner.Err()
 }
 
-func compareLines(lines1, lines2 []string) {
-	lineMap := make(map[string]bool)
+func parseLines(lines []string) map[string]string {
+	result := make(map[string]string)
 
-	for _, line := range lines1 {
-		lineMap[line] = true
+	for _, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		parts := strings.SplitN(line, "=", 2)
+		if len(parts) == 2 {
+			key := strings.TrimSpace(parts[0])
+			value := strings.TrimSpace(parts[1])
+			result[key] = value
+		}
+	}
+	return result
+}
+
+func compareMaps(map1, map2 map[string]string) {
+	for key, value1 := range map1 {
+		if value2, exists := map2[key]; exists {
+			if value1 != value2 {
+				fmt.Printf("Difference for key '%s': '%s' vs '%s'\n", key, value1, value2)
+			}
+		} else {
+			fmt.Printf("Key '%s' exists in file 1 but not in file 2\n", key)
+		}
 	}
 
-	for _, line := range lines2 {
-		if !lineMap[line] {
-			fmt.Println("Line in file2 not in file1:", line)
+	for key := range map2 {
+		if _, exists := map1[key]; !exists {
+			fmt.Printf("Key '%s' exists in file 2 but not in file 1\n", key)
 		}
 	}
 }
