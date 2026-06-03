@@ -34,6 +34,8 @@ func main() {
 
 	if compareMaps(map1, map2) != 0 {
 		os.Exit(1)
+	} else {
+		fmt.Println("No differences found.")
 	}
 }
 
@@ -94,5 +96,6 @@ func compareMaps(map1, map2 map[string]string) int {
 	if foundDifference {
 		return 1
 	}
+
 	return 0
 }
