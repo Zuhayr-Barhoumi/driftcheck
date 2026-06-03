@@ -32,11 +32,6 @@ func main() {
 
 	map2 := parseLines(lines2)
 
-	fmt.Println("File 1 lines:", len(lines1))
-	fmt.Println("File 2 lines:", len(lines2))
-
-	fmt.Println("Comparing files:", file1, "and", file2)
-
 	compareMaps(map1, map2)
 }
 
