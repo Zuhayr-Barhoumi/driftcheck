@@ -32,7 +32,9 @@ func main() {
 
 	map2 := parseLines(lines2)
 
-	compareMaps(map1, map2)
+	if compareMaps(map1, map2) != 0 {
+		os.Exit(1)
+	}
 }
 
 func readLines(filename string) ([]string, error) {
@@ -69,20 +71,28 @@ func parseLines(lines []string) map[string]string {
 	return result
 }
 
-func compareMaps(map1, map2 map[string]string) {
+func compareMaps(map1, map2 map[string]string) int {
+	foundDifference := false
 	for key, value1 := range map1 {
 		if value2, exists := map2[key]; exists {
 			if value1 != value2 {
+				foundDifference = true
 				fmt.Printf("Difference for key '%s': '%s' vs '%s'\n", key, value1, value2)
 			}
 		} else {
+			foundDifference = true
 			fmt.Printf("Key '%s' exists in file 1 but not in file 2\n", key)
 		}
 	}
 
 	for key := range map2 {
 		if _, exists := map1[key]; !exists {
+			foundDifference = true
 			fmt.Printf("Key '%s' exists in file 2 but not in file 1\n", key)
 		}
 	}
+	if foundDifference {
+		return 1
+	}
+	return 0
 }
