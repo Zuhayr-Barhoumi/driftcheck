@@ -1,0 +1,12 @@
+# driftcheck binary
+driftcheck
+
+# IDE / local
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Suggestions document (planning only, not part of the project)
+IMPROVEMENTS.md
