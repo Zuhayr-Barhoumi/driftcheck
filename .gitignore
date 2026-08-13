@@ -10,3 +10,6 @@ driftcheck
 
 # Suggestions document (planning only, not part of the project)
 IMPROVEMENTS.md
+
+# Session continuity notes (local only)
+memory.md

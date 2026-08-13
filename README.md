@@ -11,21 +11,21 @@ It detects:
 ## Usage
 
 ```sh
-go run . <file1> <file2>
+go run ./cmd/driftcheck <file1> <file2>
 ```
 
 Example:
 
 ```sh
-go run . file1.env file2.env
+go run ./cmd/driftcheck file1.env file2.env
 ```
 
 Sample output:
 
 ```text
 Difference for key 'DB_HOST': 'localhost' vs 'production.server.com'
-Key 'API_KEY' exists in file 1 but not in file 2
-Key 'NEW_FEATURE' exists in file 2 but not in file 1
+Key 'API_KEY' exists in file1.env but not in file2.env
+Key 'NEW_FEATURE' exists in file2.env but not in file1.env
 ```
 
 If no drift is found, the command prints:
@@ -37,7 +37,8 @@ No differences found.
 ## Exit Codes
 
 - `0`: no differences found
-- `1`: differences found, invalid arguments, or a file could not be read
+- `1`: differences found
+- `2`: invalid arguments or a file could not be read
 
 ## Supported File Format
 
@@ -52,11 +53,26 @@ Blank lines and lines starting with `#` are ignored. Keys and values are trimmed
 ## Build
 
 ```sh
-go build -o driftcheck .
+go build -o driftcheck ./cmd/driftcheck
 ```
 
 Then run:
 
 ```sh
 ./driftcheck file1.env file2.env
+```
+
+## Development
+
+```sh
+go test ./...   # run the unit tests
+go vet ./...    # static analysis
+```
+
+## Project Layout
+
+```
+cmd/driftcheck/   CLI entry point (args, exit codes, output)
+internal/parser/  .env file reading and parsing
+internal/diff/    config comparison logic
 ```
